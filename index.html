@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>Auto foto apstiprināšana</title>
+<meta name="claude:search" content="KAS-PA-AUTO studijas foto pirms un pēc: MINI Cooper 5311 un RAV4, apstiprināšana">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#eceef1;--card:#fff;--ink:#14162b;--mute:#565b70;--line:#cfd3dc;--navy:#1d2161;--on:#fff;--ok:#17693f;--no:#b3231f;--okbg:#e2f1e8;--nobg:#fae5e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101220;--card:#1a1d30;--ink:#eef0f7;--mute:#a9aec4;--line:#383d58;--navy:#c3c8ff;--on:#12142a;--ok:#74d6a0;--no:#ff9a93;--okbg:#173528;--nobg:#43201f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101220;--card:#1a1d30;--ink:#eef0f7;--mute:#a9aec4;--line:#383d58;--navy:#c3c8ff;--on:#12142a;--ok:#74d6a0;--no:#ff9a93;--okbg:#173528;--nobg:#43201f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;padding-bottom:96px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #e0322c;outline-offset:2px}
+.w{max-width:940px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 4px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:750;text-wrap:balance}
+header p{margin:0 0 10px;max-width:62ch}
+.mute{color:var(--mute)}
+h2{font-size:22px;letter-spacing:-.01em;margin:36px 0 4px;line-height:1.2}
+h2+p{margin:0 0 14px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 22px;overflow:hidden;scroll-margin-top:12px}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--no)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px}
+h3{margin:0;font-size:18px;line-height:1.3}
+.st{font-weight:650;font-size:15px;white-space:nowrap}
+.ok .st{color:var(--ok)}.no .st{color:var(--no)}
+.cmp{position:relative;aspect-ratio:4/3;background:#d8d8d8;overflow:hidden;--p:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.cmp .be{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp:before{content:"";position:absolute;z-index:2;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 5px #0009;pointer-events:none}
+.kn{position:absolute;z-index:2;left:var(--p);top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0008;pointer-events:none;display:grid;place-items:center}
+.cmp input{position:absolute;z-index:3;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid #e0322c;outline-offset:-3px}
+.lb{position:absolute;z-index:2;top:10px;padding:2px 9px;border-radius:5px;background:#12142acc;color:#fff;font-size:14px;font-weight:650;pointer-events:none}
+.lb.l{left:10px}.lb.r{right:10px}
+.body{padding:12px 14px 14px}
+.zoom{width:100%;border:1px solid var(--line);background:none;border-radius:8px;font-weight:650}
+.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 14px}
+.sp button{padding:0;border:1px solid var(--line);border-radius:8px;background:none;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.sp img{width:100%;aspect-ratio:8/3;display:block}
+.sp span{padding:7px 10px;font-size:15px;line-height:1.3}
+@media (max-width:640px){.sp{grid-template-columns:1fr}.sp button{min-height:0}}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act button{border:1.5px solid var(--line);background:none;border-radius:8px;font-weight:650;min-height:50px}
+.act .y{color:var(--ok);border-color:var(--ok)}.act .n{color:var(--no);border-color:var(--no)}
+.act .y[aria-pressed=true]{background:var(--ok);color:var(--card)}.act .n[aria-pressed=true]{background:var(--no);color:var(--card)}
+label{display:block;font-size:15px;margin:12px 0 4px;color:var(--mute)}
+textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px;resize:vertical;display:block}
+#bar{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+#bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#cnt{font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+.pri{background:var(--navy);color:var(--on);border:0;border-radius:8px;font-weight:650;padding:0 18px;flex:none}
+#sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 14px;margin-top:36px;scroll-margin-top:12px}
+#sum h2{margin:0 0 4px}#sum p{margin:0 0 10px}
+#out{min-height:210px;font-size:16px}
+#sum .pri{margin-top:12px;min-height:50px;width:100%}
+#msg{min-height:24px;margin:8px 0 0!important;font-weight:650}
+#v{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0c0d16;color:#fff;overflow:hidden}
+#v[open]{display:flex;flex-direction:column}
+#v button{background:#262a44;color:#fff;border:0;border-radius:8px;padding:0 13px;font-weight:650;flex:none}
+#v button[aria-pressed=true]{background:#fff;color:#12142a}
+.vb{display:flex;gap:8px;align-items:center;padding:8px 10px;justify-content:space-between}
+.vb div{display:flex;gap:8px}
+#vt{font-size:15px;line-height:1.25;min-width:0;font-weight:650}
+#vs{overflow-x:auto;justify-content:flex-start}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#stage img{position:absolute;left:0;top:0;width:1920px;height:1440px;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<h1>Studijas foto pirms un pēc</h1>
+<p>Kopā 17 foto: 16 MINI Cooper (5311) un viens RAV4 izskata tests. Pavelciet līniju pāri foto, lai salīdzinātu. Pieskarieties tuvplānam, lai pietuvinātu.</p>
+<p>Pie katra foto izvēlieties „Apstiprinu” vai „Jālabo” un, ja vajag, ierakstiet komentāru. Beigās nokopējiet atbildes un atsūtiet ziņā.</p>
+<p class="mute">Kas mainīts: fons, grīda un ēna, riepas nomelnotas, aiz stikliem noņemtas svešās mašīnas un atspulgi, lukturiem noņemts dzeltenais tonis. Virsbūve ir tā pati, kas oriģinālajā foto.</p>
+</header>
+<main id="list"></main>
+<section id="sum">
+<h2>Atbildes</h2>
+<p>Teksts izveidojas pats. Nokopējiet to un ielīmējiet ziņā.</p>
+<textarea id="out" readonly aria-label="Atbilžu teksts"></textarea>
+<button class="pri" id="copy" type="button">Kopēt atbildes</button>
+<p id="msg" role="status"></p>
+</section>
+</div>
+<div id="bar"><div class="w"><div id="cnt"></div><button class="pri" id="go" type="button">Uz atbildēm</button></div></div>
+<dialog id="v" aria-labelledby="vt">
+<div class="vb"><div id="vt"></div><button id="vx" type="button">Aizvērt</button></div>
+<div id="stage"><img id="vi" alt="" draggable="false"></div>
+<div class="vb" id="vs"></div>
+<div class="vb"><div><button id="va" type="button">Pirms</button><button id="vb" type="button">Pēc</button></div><div><button id="zo" type="button" aria-label="Attālināt">−</button><button id="zi" type="button" aria-label="Pietuvināt">+</button><button id="zf" type="button">Viss</button></div></div>
+</dialog>
+<script>
+const P=[{"n":1,"t":"Priekša no kreisās puses","g":"up","s":[["Riepa",1100,950,440],["Logi un spogulis",1400,400,480],["Motora pārsega mala",400,600,480]]},{"n":2,"t":"Priekša","g":"up","s":[["Vējstikls",960,350,680],["Lukturis",490,640,420],["Apakšmala un ēna",560,1090,480]]},{"n":3,"t":"Priekša no labās puses","g":"up","s":[["Riepa",710,980,460],["Logi un spogulis",470,400,480],["Motora pārsega mala",1500,580,480]]},{"n":4,"t":"Labais sāns","g":"up","s":[["Riepa",370,1040,440],["Logi",900,640,680],["Jumta mala un lukturis",330,720,460]]},{"n":5,"t":"Aizmugure no labās puses","g":"up","s":[["Riepa",1180,950,460],["Aizmugurējais stikls",720,300,540],["Sānu logs un spogulis",1420,360,480]]},{"n":6,"t":"Aizmugure","g":"up","s":[["Aizmugurējais stikls",970,410,700],["Lukturis",505,690,400],["Izpūtējs un ēna",960,1090,640]]},{"n":7,"t":"Aizmugure no kreisās puses","g":"up","s":[["Riepa",930,970,460],["Aizmugurējais stikls",1310,400,520],["Lukturis",1200,690,420]]},{"n":8,"t":"Kreisais sāns","g":"up","s":[["Riepa",430,1040,440],["Logi",1040,650,680],["Jumta mala un lukturis",1610,720,460]]},{"n":9,"t":"Priekša no kreisās puses","g":"down","s":[["Riepa",880,1000,480],["Salocītais jumts un sēdekļi",1450,500,520],["Vējstikls",980,510,480]]},{"n":10,"t":"Priekša","g":"down","s":[["Vējstikls",960,380,700],["Lukturis",510,650,420],["Apakšmala un ēna",560,1090,480]]},{"n":11,"t":"Priekša no labās puses","g":"down","s":[["Riepa",650,980,460],["Jumts un spogulis",430,390,480],["Lukturis",940,650,440]]},{"n":12,"t":"Labais sāns","g":"down","s":[["Riepa",350,1040,440],["Salocītais jumts un sēdekļi",560,670,640],["Vējstikls",1200,670,480]]},{"n":13,"t":"Aizmugure no labās puses","g":"down","s":[["Riepa",1190,960,460],["Salocītais jumts",620,420,620],["Sēdekļi un vējstikls",1280,400,560]]},{"n":14,"t":"Aizmugure","g":"down","s":[["Salocītais jumts",960,420,900],["Lukturis",510,690,400],["Riepa",450,1090,420]]},{"n":15,"t":"Aizmugure no kreisās puses","g":"down","s":[["Riepa",830,970,480],["Salocītais jumts",1300,430,620],["Sēdekļi un vējstikls",700,400,560]]},{"n":16,"t":"Kreisais sāns","g":"down","s":[["Riepa",380,1040,440],["Vējstikls",800,680,480],["Salocītais jumts un sēdekļi",1330,680,640]]},{"n":17,"t":"Priekša no kreisās puses","g":"rav","s":[["Riepa",1330,960,480],["Priekšējā reste",500,770,600],["Aizmugures mala",1590,620,480]]}];
+const G={up:['MINI Cooper, jumts aizvērts','Foto 1 līdz 8.'],down:['MINI Cooper, jumts atvērts','Foto 9 līdz 16.'],rav:['Toyota RAV4, izskata tests','Viens foto, lai redzētu, kā šis auto izskatās studijā. Pārējos vēl fotografēs.']};
+const $=i=>document.getElementById(i),K='kpa-foto-2026-12-22';
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const hot=window.claude&&window.claude.hot;
+const nn=n=>String(n).padStart(2,'0'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const im=(s,c,a)=>{const e=el('img',c);e.loading='lazy';e.decoding='async';e.alt=a;e.src='img/'+s+'.jpg';return e};
+const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+let g='';
+for(const p of P){
+ if(p.g!==g){g=p.g;$('list').append(el('h2','',G[g][0]),el('p','mute',G[g][1]))}
+ const k=nn(p.n),c=el('article','card');c.id='f'+k;
+ const t=el('div','top');t.append(el('h3','',p.n+'. '+p.t),el('span','st'));
+ const m=el('div','cmp');m.append(im(k+'b_s','','Pēc: '+p.t),im(k+'a_s','be','Pirms: '+p.t),el('span','lb l','Pirms'),el('span','lb r','Pēc'));
+ const kn=el('span','kn');kn.innerHTML='<svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="#12142a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1.5 7 7 13M17 1l5.500 6L17 13"/></svg>';
+ const r=el('input');r.type='range';r.min=0;r.max=100;r.value=50;r.id='r'+k;r.setAttribute('aria-label','Salīdzināt pirms un pēc, foto '+p.n);r.oninput=()=>m.style.setProperty('--p',r.value+'%');m.append(kn,r);
+ const b=el('div','body');b.append(btn('zoom','Atvērt lielu un pietuvināt',()=>openV(p)));
+ const s=el('div','sp');p.s.forEach((q,i)=>{const x=btn('','',()=>openV(p,q));x.append(im(k+'t'+(i+1),'','Pirms un pēc: '+q[0]),el('span','',q[0]));s.append(x)});
+ const a=el('div','act');a.append(btn('y','Apstiprinu',()=>pick(k,'ok')),btn('n','Jālabo',()=>pick(k,'no')));
+ const l=el('label','','Komentārs');l.htmlFor='c'+k;const ta=el('textarea');ta.id='c'+k;ta.rows=2;ta.value=(S[k]||{}).c||'';ta.oninput=()=>{(S[k]=S[k]||{}).c=ta.value;save()};
+ b.append(s,a,l,ta);c.append(t,m,b);$('list').append(c);
+}
+function pick(k,v){const o=S[k]=S[k]||{};o.v=o.v===v?'':v;save()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw()}
+function draw(){
+ let y=0,n=0,L=[[],[],[]];
+ for(const p of P){const k=nn(p.n),o=S[k]||{},c=$('f'+k);c.classList.toggle('ok',o.v==='ok');c.classList.toggle('no',o.v==='no');
+  c.querySelector('.st').textContent=o.v==='ok'?'Apstiprināts':o.v==='no'?'Jālabo':'';
+  c.querySelector('.y').setAttribute('aria-pressed',o.v==='ok');c.querySelector('.n').setAttribute('aria-pressed',o.v==='no');
+  if(o.v==='ok')y++;if(o.v==='no')n++;
+  const name=(p.g==='rav'?'RAV4':'MINI')+' '+p.n+'. '+p.t+(p.g==='down'?' (jumts atvērts)':p.g==='up'?' (jumts aizvērts)':''),q=(o.c||'').trim();
+  L[o.v==='ok'?0:o.v==='no'?1:2].push(name+(q?': '+q:''))}
+ $('cnt').textContent='Apstiprināti '+y+', jālabo '+n+', atlikuši '+(P.length-y-n);
+ $('out').value='Studijas foto, 22.12.2026.\n'+[['Apstiprināti',0],['Jālabo',1],['Vēl nav izvēlēts',2]].filter(x=>L[x[1]].length).map(x=>'\n'+x[0]+' ('+L[x[1]].length+'):\n'+L[x[1]].map(z=>'- '+z).join('\n')).join('\n');
+}
+$('go').onclick=()=>$('sum').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('copy').onclick=async()=>{const o=$('out');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.select();try{ok=document.execCommand('copy')}catch(_){}}$('msg').textContent=ok?'Nokopēts. Tagad ielīmējiet ziņā.':'Neizdevās nokopēt. Teksts ir iezīmēts, nokopējiet to ar roku.'};
+/* lielais skats */
+let cur,side='b',z=1,x=0,y=0,fit=1;const st=$('stage'),vi=$('vi'),pt=new Map();let ld=0;
+function put(){const w=st.clientWidth,h=st.clientHeight,W=1920*z,H=1440*z;x=W<=w?(w-W)/2:Math.min(0,Math.max(w-W,x));y=H<=h?(h-H)/2:Math.min(0,Math.max(h-H,y));vi.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';vi.dataset.z=z.toFixed(3)}
+function base(){fit=Math.min(st.clientWidth/1920,st.clientHeight/1440)}
+function all(){base();z=fit;put()}
+function at(f,cx,cy){const o=z;z=Math.min(Math.max(z*f,fit),Math.max(4,fit));x=cx-(cx-x)*z/o;y=cy-(cy-y)*z/o;put()}
+function spot(q){base();z=Math.max(fit,Math.min(st.clientWidth/q[3],st.clientHeight/(q[3]*.75)));x=st.clientWidth/2-q[1]*z;y=st.clientHeight/2-q[2]*z;put()}
+function show(s){side=s;const k=nn(cur.n),t=++ld,u='img/'+k+s+'.jpg';$('va').setAttribute('aria-pressed',s==='a');$('vb').setAttribute('aria-pressed',s==='b');vi.alt=(s==='a'?'Pirms: ':'Pēc: ')+cur.t;if(!vi.dataset.k||vi.dataset.k!==k)vi.src='img/'+k+s+'_s.jpg';vi.dataset.k=k;const i=new Image();i.onload=()=>{if(t===ld)vi.src=u};i.src=u}
+function openV(p,q){cur=p;$('vt').textContent=p.n+'. '+p.t;$('vs').replaceChildren(...p.s.map(s=>btn('',s[0],()=>spot(s))));if(!$('v').open)$('v').showModal();show('b');q?spot(q):all();const o=new Image();o.src='img/'+nn(p.n)+'a.jpg'}
+$('va').onclick=()=>show('a');$('vb').onclick=()=>show('b');$('vx').onclick=()=>$('v').close();$('zf').onclick=all;
+$('zi').onclick=()=>at(1.5,st.clientWidth/2,st.clientHeight/2);$('zo').onclick=()=>at(1/1.5,st.clientWidth/2,st.clientHeight/2);
+st.addEventListener('wheel',e=>{e.preventDefault();const r=st.getBoundingClientRect();at(Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+st.addEventListener('pointerdown',e=>{try{st.setPointerCapture(e.pointerId)}catch(_){}pt.set(e.pointerId,[e.clientX,e.clientY])});
+st.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+ if(pt.size===1){x+=n[0]-o[0];y+=n[1]-o[1];put()}
+ else if(pt.size===2){const f=[...pt.entries()].find(v=>v[0]!==e.pointerId)[1],r=st.getBoundingClientRect(),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);x+=(n[0]-o[0])/2;y+=(n[1]-o[1])/2;at(d(n,f)/Math.max(1,d(o,f)),(n[0]+f[0])/2-r.left,(n[1]+f[1])/2-r.top)}
+ pt.set(e.pointerId,n)});
+for(const t of ['pointerup','pointercancel'])st.addEventListener(t,e=>pt.delete(e.pointerId));
+st.addEventListener('dblclick',e=>{const r=st.getBoundingClientRect();z>fit*1.2?all():at(3,e.clientX-r.left,e.clientY-r.top)});
+addEventListener('resize',()=>{if($('v').open){const f=z<=fit*1.01;base();if(f||z<fit)z=fit;put()}});
+draw();
+if(hot){try{hot.snapshot&&hot.snapshot(()=>S);hot.ready&&hot.ready(d=>{if(d&&typeof d==='object'){S=d;for(const p of P)$('c'+nn(p.n)).value=(S[nn(p.n)]||{}).c||'';draw()}})}catch(e){}}
+</script>
+</body>
+</html>
